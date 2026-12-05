@@ -8,7 +8,8 @@ const ROOT = 'public';
 const problems = [];
 const warnings = [];
 
-const pages = readdirSync(ROOT).filter((f) => f.endsWith('.html'));
+// Every page under public/, subfolders included (e.g. blog/slug.html).
+const pages = readdirSync(ROOT, { recursive: true }).filter((f) => f.endsWith('.html'));
 const external = new Set();
 
 for (const page of pages) {
@@ -26,12 +27,17 @@ for (const page of pages) {
     if (ref.startsWith('#')) {
       if (ref.length > 1 && !ids.has(ref.slice(1))) problems.push(`${page}: no element with id for ${ref}`);
     } else if (/^https?:\/\//.test(ref)) {
+      // Archived blog posts keep their original outbound links; some have
+      // rotted since they were written, and that shouldn't block a deploy.
+      if (page.startsWith('blog/')) continue;
       if (!/fonts\.(googleapis|gstatic)\.com\/?$|fonts\.googleapis\.com\/css2|patrickturner\.net(\/|$)/.test(ref)) external.add(ref);
     } else {
       const path = ref.split(/[?#]/)[0];
-      const file = path === '/' ? 'index.html' : path.replace(/^\//, '');
+      let file = path.replace(/^\//, '');
+      if (file === '' || file.endsWith('/')) file += 'index.html';
       const target = join(ROOT, path.startsWith('/') ? '' : dirname(page), file);
-      if (!existsSync(target)) problems.push(`${page}: ${ref} not found in ${ROOT}/`);
+      // Cloudflare serves /blog/slug from blog/slug.html.
+      if (!existsSync(target) && !existsSync(`${target}.html`)) problems.push(`${page}: ${ref} not found in ${ROOT}/`);
     }
   }
 }

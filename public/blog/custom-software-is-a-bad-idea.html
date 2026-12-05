@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-5PTJP40SXJ"></script>
+  <script src="/analytics.js"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Custom Software is a Bad Idea · Patrick Turner</title>
+  <meta name="description" content="If you were to ask me to build custom word processing software, I would very quickly respond that you should just go out and buy Microsoft Word. You…">
+  <link rel="canonical" href="https://patrickturner.net/blog/custom-software-is-a-bad-idea">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Custom Software is a Bad Idea">
+  <meta property="og:description" content="If you were to ask me to build custom word processing software, I would very quickly respond that you should just go out and buy Microsoft Word. You…">
+  <meta property="og:url" content="https://patrickturner.net/blog/custom-software-is-a-bad-idea">
+  <meta name="theme-color" content="#eef1ef" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#141a20" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Public+Sans:ital,wght@0,400..700;1,400&display=swap">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap narrow top-inner">
+      <a class="mark" href="/" aria-label="Patrick Turner, home">PT</a>
+      <nav aria-label="Blog">
+        <a href="/blog/">All posts</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="doc post wrap">
+    <article>
+      <h1>Custom Software is a Bad Idea</h1>
+      <p class="dated"><time datetime="2020-03-03">March 3, 2020</time></p>
+
+      <p>If you were to ask me to build custom word processing software, I would very quickly respond that you should just go out and buy Microsoft Word. You might respond with, “Word has too many features that make it complicated to use,” or maybe just, “I don’t want to give Microsoft any more money.” Whatever your reason, I’d be hard pressed to go along with your idea. Even if there was some major feature that you thought would be the next Microsoft Word market bandit, I’d probably suggest you find a way to build an add-on for Word. This might seem like a very simple, and maybe silly, example, but these are the types of conversations I’ve had my entire career. While there are some very good reasons to build custom software, you might be surprised that, as a custom software developer, odds are I’m going to work hard to talk you out of building custom software!</p>
+      <p>One of the most common reasons people are convinced that they need custom software is due to unique processes in a business. The old “I’m different, just like everyone else” idea. The reality is usually that the off the shelf (or SaaS, Software-as-a-Service) solution is probably addressing that business process better than you are in your business. “Off-the-shelf” software has been tested by the market and gone through often years of iterations with the main intent of being a best-practices platform for business processes. So, rather than getting frustrated trying to find software that matches your business processes exactly, consider that software might have better processes than you have today. That software might only achieve 80 percent of your goals, but it’s going to do those really well. And it might have a different take on the missing 20 percent that would be worth you considering. Bottom line, purchased software is getting used by a lot of companies and is validated to work for those companies.</p>
+      <p>Probably the biggest concern with custom software is that it will never be tested and validated at the level that commercially available software has been, including for security holes, which crop up frequently. Off-the-shelf software, in most cases, has been around for years, getting regular updates with changes, new features, bug fixes, security patches, regulatory and compliance updates, etc. Market forces are ensuring that it’s keeping up with trends in business too, ensuring that if there is a new methodology, process, or way of looking at things you should probably be considering in your business, that it will provide a great path to that methodology. It’s a benefit of many many users working in the software every day instead of just users at your company. Your custom software will likely take years to be “done.” (I always say that software is never done.) But it will never benefit from product managers, dedicated engineering teams (think how hard it is to keep skilled people around), large user base, and market adoption to keeping it current, fully tested, and validated.</p>
+      <p>One of the great things about software today is the notion of configuration. Back in the day, we would customize ERP (Enterprise Resource Planning) platforms to the hilt such that they really were almost custom software themselves and couldn’t even be updated because patches couldn’t be reconciled with customizations. I’ve been on ERP projects that took years to go live, at which point they were several versions behind the platform. Yuck. Now, with SaaS platforms such as <a href="https://www.hubspot.com/">HubSpot.com</a>, an Inbound Marketing, Customer Relationship Management (CRM), Website Hosting platform where users can configure everything from contact fields to landing pages, implementation time reduces from years to weeks. One of my biggest challenges with development teams has, for years, been to keep them from building custom user management (along with authentication and authorization). I have yet to have a project where it made sense to roll your own solution. To this point, <a href="https://auth0.com/">Auth0</a> tells me their typical implementation (95% of projects) takes less than a week. And oh, don’t forget any customer in the know is going to be 100% confident that an Auth0 implementation is robust, secure, and well maintained. I won’t get into it here, but there are many great business process automation platforms (like <a href="https://www.processmaker.com">ProcessMaker</a> based here in North Carolina) that can automate most complex business processes without a single line of code via configuration. So, before you customize, consider finding a platform that you can configure.</p>
+      <p>So, you’re probably wondering, what’s left for a custom software developer like you to do. The answer is simple: focus on custom software for business processes that are part of the key value proposition of the business and that are the differentiator for your business in the market. If there is something that your business is doing that’s unique in the marketplace--the reasons customers are coming to you--and software is part of that, then yep, it might need to be custom software. If there is intellectual property that drives you business and there is a software component--yep, you should consider custom software.</p>
+      <p>So yes, there are great reasons to build custom software, but I’d encourage you to exhaust your research before hiring a development team. Consider the Pareto principle and think long and hard about whether the 20 percent of your requirements are worth taking on the risk and long-term commitment that is custom software. After all, these days there’s a decent chance even the 20 percent will get reeled in with some configuration with many of today’s SaaS platforms. If the software that you’re considering having custom built isn’t a key part of your business, providing a proprietary advantage for you in the market, then it probably isn’t worth building custom software.</p>
+    </article>
+    <nav class="pager" aria-label="More posts">
+      <a class="newer" href="/blog/the-devops-stack-has-stabilized"><span>Newer</span>The DevOps Stack Has Stabilized</a>
+      <a class="older" href="/blog/emcee-at-tech-briefing"><span>Older</span>Emcee at Tech Briefing</a>
+    </nav>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap narrow">
+      <p>© 2026 Patrick Turner</p>
+    </div>
+  </footer>
+</body>
+</html>
