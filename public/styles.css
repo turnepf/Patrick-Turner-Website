@@ -131,6 +131,7 @@ a:hover { text-decoration-thickness: 2px; }
   margin: 0 0 18px;
 }
 .app-lede { font-size: 1.15rem; line-height: 1.6; max-width: 60ch; margin: 0 0 22px; }
+.app-lede a { color: inherit; font-weight: 600; }
 .facts { margin: 0 0 22px; padding: 0; list-style: none; max-width: 60ch; }
 .facts li { position: relative; padding-left: 26px; margin-bottom: 6px; color: var(--app-soft); }
 .facts li::before {
