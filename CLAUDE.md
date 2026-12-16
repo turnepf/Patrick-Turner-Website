@@ -15,6 +15,7 @@ Patrick's personal site: an intro plus one section per app (Show Picker Club, Pa
 - **Parjamie:** never use the trademarked names of the modern commercial games in this family, or any close spelling. Describe it as a race-home or cross-and-circle game. (Same rule as the Parjamie repo, whose CLAUDE.md is the source of truth for the wording.)
 - **No location** on the site. Patrick asked for it to be removed.
 - **Button labels:** every link that gets you the app reads "Get it on <platform>": "Get it on the App Store", "Get it on Roku", "Get it on the web". Keep that wording for any new platform. Other buttons ("Read the rules", "View the code") say what they do.
+- **Outbound links open in a new tab:** every link that leaves patrickturner.net (blog posts included) gets `target="_blank" rel="noopener"`. Links within the site and `mailto:` links don't. `scripts/check.mjs` fails the deploy if one is missing.
 - App icons in `public/img/` are resized copies of each app's 1024px App Store icon from the sibling repos in `~/`.
 
 ## Blog

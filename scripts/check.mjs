@@ -1,5 +1,6 @@
 // Pre-deploy check. Fails (exit 1) if a page references a local file that
-// doesn't exist, has an obvious HTML problem, or links to a dead external URL.
+// doesn't exist, has an obvious HTML problem, links to a dead external URL, or
+// has an outbound link that doesn't open in a new tab.
 // No dependencies; runs on Node 18+. Usage: node scripts/check.mjs
 import { readFileSync, existsSync, readdirSync } from 'node:fs';
 import { join, dirname } from 'node:path';
@@ -20,6 +21,14 @@ for (const page of pages) {
     const opens = (html.match(new RegExp(`<${tag}[\\s>]`, 'g')) || []).length;
     const closes = (html.match(new RegExp(`</${tag}>`, 'g')) || []).length;
     if (opens !== closes) problems.push(`${page}: ${opens} <${tag}> vs ${closes} </${tag}>`);
+  }
+  // Links that leave the site open in a new tab (CLAUDE.md rule).
+  for (const tag of html.match(/<a\s[^>]*>/g) || []) {
+    const href = tag.match(/\shref="(https?:\/\/[^"]+)"/)?.[1];
+    if (!href || /^https?:\/\/(www\.)?patrickturner\.net(\/|$)/.test(href)) continue;
+    if (!/\starget="_blank"/.test(tag) || !/\srel="[^"]*noopener/.test(tag)) {
+      problems.push(`${page}: external link needs target="_blank" rel="noopener": ${href}`);
+    }
   }
   const ids = new Set([...html.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]));
   for (const [, ref] of html.matchAll(/\s(?:href|src)="([^"]+)"/g)) {
